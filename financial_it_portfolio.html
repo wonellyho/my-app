@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="금융권 개발자를 준비하는 AI·Software 전공자의 개발 포트폴리오" />
+  <title>WONHO | Financial IT Developer Portfolio</title>
+  <style>
+    :root{
+      --bg:#07111f;
+      --surface:#0d1a2b;
+      --surface2:#12243a;
+      --line:#203955;
+      --text:#f6f9fc;
+      --muted:#a9b8ca;
+      --primary:#4da3ff;
+      --accent:#67e8c7;
+      --warning:#ffd166;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, Pretendard, "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(77,163,255,.13), transparent 30%),
+        radial-gradient(circle at 5% 28%, rgba(103,232,199,.08), transparent 24%),
+        var(--bg);
+      line-height:1.65;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max), calc(100% - 40px));margin:auto}
+    nav{
+      position:sticky;top:0;z-index:10;
+      border-bottom:1px solid rgba(255,255,255,.07);
+      background:rgba(7,17,31,.82);backdrop-filter:blur(14px);
+    }
+    .nav-inner{
+      min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{font-weight:800;letter-spacing:.04em}
+    .brand span{color:var(--primary)}
+    .nav-links{display:flex;gap:22px;color:var(--muted);font-size:14px}
+    .nav-links a:hover{color:var(--text)}
+    .hero{
+      min-height:76vh;display:grid;grid-template-columns:1.28fr .72fr;
+      align-items:center;gap:64px;padding:84px 0 56px;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;
+      border:1px solid var(--line);color:var(--accent);background:rgba(103,232,199,.05);
+      font-size:13px;font-weight:700;
+    }
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:22px 0 22px;letter-spacing:-.045em}
+    h1 .highlight{color:var(--primary)}
+    .hero-copy{font-size:18px;color:#c5d1df;max-width:720px}
+    .hero-copy strong{color:#fff}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 17px;border-radius:10px;border:1px solid var(--line);
+      font-weight:700;font-size:14px;transition:.2s;
+    }
+    .btn.primary{background:var(--primary);border-color:var(--primary);color:#051322}
+    .btn:hover{transform:translateY(-2px)}
+    .terminal{
+      border:1px solid var(--line);background:rgba(13,26,43,.82);border-radius:18px;
+      padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.25);
+    }
+    .dots{display:flex;gap:6px;margin-bottom:18px}.dot{width:9px;height:9px;border-radius:50%;background:#39506a}
+    .terminal pre{white-space:pre-wrap;margin:0;font-family:"SFMono-Regular",Consolas,monospace;color:#c8d6e5;font-size:13px}
+    .terminal .key{color:var(--primary)} .terminal .val{color:var(--accent)}
+    section{padding:76px 0}
+    .section-label{color:var(--primary);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h2{font-size:34px;margin:8px 0 12px;letter-spacing:-.025em}
+    .section-desc{color:var(--muted);max-width:760px;margin-bottom:30px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:linear-gradient(180deg, rgba(18,36,58,.92), rgba(13,26,43,.86));
+      border:1px solid var(--line);border-radius:16px;padding:24px;
+    }
+    .card h3{margin:4px 0 10px;font-size:20px}
+    .card p{color:var(--muted);margin:0}
+    .icon{
+      width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+      background:rgba(77,163,255,.12);color:var(--primary);font-weight:900;margin-bottom:16px
+    }
+    .focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .focus-item{
+      padding:24px;border-left:3px solid var(--primary);
+      background:rgba(255,255,255,.025);border-radius:0 14px 14px 0
+    }
+    .focus-item small{color:var(--accent);font-weight:800}
+    .focus-item h3{margin:5px 0 8px}.focus-item p{color:var(--muted);margin:0}
+    .project{
+      display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:start;
+      padding:28px 0;border-top:1px solid var(--line)
+    }
+    .project:last-child{border-bottom:1px solid var(--line)}
+    .project-index{font-size:34px;font-weight:900;color:#294766}
+    .project h3{margin:0 0 4px;font-size:24px}
+    .project .subtitle{color:var(--accent);font-size:14px;font-weight:700;margin-bottom:10px}
+    .project p{color:var(--muted);margin:0 0 14px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px}
+    .tag{
+      padding:5px 9px;border-radius:7px;background:#102741;border:1px solid #23466b;
+      color:#bcd9f8;font-size:12px
+    }
+    .result{
+      text-align:right;min-width:145px;color:var(--warning);font-size:13px;font-weight:800
+    }
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .skill-box{border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(255,255,255,.02)}
+    .skill-box h3{font-size:15px;color:var(--primary);margin:0 0 12px}
+    .skill-box ul{list-style:none;padding:0;margin:0;color:#ced8e4;font-size:14px}
+    .skill-box li+li{margin-top:7px}
+    .timeline{position:relative;margin-left:8px}
+    .timeline:before{content:"";position:absolute;left:5px;top:8px;bottom:10px;width:1px;background:var(--line)}
+    .time-item{position:relative;padding-left:34px;margin-bottom:28px}
+    .time-item:before{
+      content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;
+      background:var(--primary);box-shadow:0 0 0 5px rgba(77,163,255,.10)
+    }
+    .time-item .date{color:var(--accent);font-size:13px;font-weight:800}
+    .time-item h3{margin:2px 0}.time-item p{margin:0;color:var(--muted)}
+    .contact{
+      border:1px solid var(--line);border-radius:22px;padding:38px;
+      background:linear-gradient(120deg,rgba(77,163,255,.09),rgba(103,232,199,.05))
+    }
+    .contact h2{max-width:760px}
+    .contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    footer{padding:30px 0 48px;color:#6f849d;font-size:13px}
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr;gap:30px}.hero{padding-top:62px}
+      .grid,.skills{grid-template-columns:1fr 1fr}
+      .project{grid-template-columns:60px 1fr}.result{grid-column:2;text-align:left}
+      .focus-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(var(--max),calc(100% - 26px))}
+      .nav-links{display:none}.grid,.skills{grid-template-columns:1fr}
+      .project{grid-template-columns:1fr;gap:8px}.project-index{font-size:18px}.result{grid-column:auto}
+      h2{font-size:29px}.contact{padding:26px}
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">WONHO<span>.DEV</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">FINANCIAL IT · SOFTWARE · DATA / AI</div>
+        <h1>신뢰할 수 있는 시스템을 만드는<br><span class="highlight">금융 IT 개발자</span>를 준비합니다.</h1>
+        <p class="hero-copy">
+          AI소프트웨어를 전공하며 <strong>웹 서비스 개발, 데이터 분석, AI 시스템 구현</strong>을 경험했습니다.
+          금융 서비스에서 중요한 정확성·신뢰성·사용자 경험을 기술로 개선하는 개발자가 되는 것이 목표입니다.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">프로젝트 보기</a>
+          <a class="btn" href="https://github.com/wonellyho" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <aside class="terminal" aria-label="Developer profile">
+        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <pre><span class="key">const</span> candidate = {
+  major: <span class="val">"AI Software"</span>,
+  target: <span class="val">"Financial IT Developer"</span>,
+  strengths: [
+    <span class="val">"Web Development"</span>,
+    <span class="val">"Data / AI"</span>,
+    <span class="val">"Problem Solving"</span>,
+    <span class="val">"Collaboration"</span>
+  ],
+  principle:
+    <span class="val">"Reliable systems, clear evidence."</span>
+};</pre>
+      </aside>
+    </header>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-label">01 · About</div>
+      <h2>금융 IT에서 제가 중요하게 보는 것</h2>
+      <p class="section-desc">
+        금융권 개발자는 기능을 빠르게 만드는 것뿐 아니라 데이터의 정확성, 장애에 대한 대응,
+        보안과 권한, 그리고 사용자가 믿고 사용할 수 있는 서비스를 함께 고민해야 한다고 생각합니다.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">01</div>
+          <h3>Reliability</h3>
+          <p>정확한 결과와 근거가 필요한 AI 프로젝트를 경험하며, 결과를 검증하고 신뢰성을 평가하는 과정을 학습했습니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon">02</div>
+          <h3>Data-driven</h3>
+          <p>텍스트 분석, 분류 모델, RAG 평가 등 데이터 기반 프로젝트를 통해 문제를 수치와 근거로 바라보는 훈련을 해왔습니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon">03</div>
+          <h3>User-centered</h3>
+          <p>여러 웹 서비스의 UI와 사용자 흐름을 직접 구현하며 실제 사용자가 이해하고 사용할 수 있는 제품 경험을 고민했습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-label">02 · Financial IT Focus</div>
+      <h2>금융권 개발자로 확장하고 있는 역량</h2>
+      <div class="focus-grid">
+        <div class="focus-item">
+          <small>BACKEND & SYSTEM</small>
+          <h3>거래 시스템 관점의 안정성</h3>
+          <p>API, 인증, 데이터베이스, 예외 처리와 같은 백엔드 기초를 강화하며 금융 서비스에 필요한 안정적인 시스템 설계를 학습하고 있습니다.</p>
+        </div>
+        <div class="focus-item">
+          <small>DATABASE</small>
+          <h3>데이터 정합성과 SQL</h3>
+          <p>정확한 데이터 조회·변경과 관계형 데이터 모델링을 금융 IT의 핵심 기반 역량으로 두고 SQL 및 DB 설계 역량을 강화하고 있습니다.</p>
+        </div>
+        <div class="focus-item">
+          <small>SECURITY</small>
+          <h3>인증·인가와 보안 의식</h3>
+          <p>JWT 검증, 권한 관리, API 접근 제어 등 웹 서비스 경험을 바탕으로 개인정보와 금융 데이터를 다루는 보안 관점을 넓히고 있습니다.</p>
+        </div>
+        <div class="focus-item">
+          <small>AI & FINANCE</small>
+          <h3>AI를 실제 금융 서비스에 연결</h3>
+          <p>AI 모델 자체보다 평가 가능성, 설명 가능성, 업무 효율화에 집중하며 향후 금융 데이터 분석·리스크·고객 서비스 영역으로 확장하고자 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-label">03 · Selected Projects</div>
+      <h2>문제를 정의하고 구현한 프로젝트</h2>
+      <p class="section-desc">금융과 직접적으로 동일한 도메인은 아니지만, 신뢰성·데이터 처리·서비스 구현이라는 금융 IT의 핵심 역량과 연결되는 경험을 선별했습니다.</p>
+
+      <article class="project">
+        <div class="project-index">01</div>
+        <div>
+          <h3>LiveFact</h3>
+          <div class="subtitle">실시간 스트리밍 콘텐츠 팩트체킹 서비스</div>
+          <p>
+            영상 속 주장(Claim)을 추출하고 신뢰 가능한 자료를 검색해 판단과 근거를 제공하는 시스템을 구현했습니다.
+            단순 정확도뿐 아니라 RAGAS를 활용해 근거 검색과 답변의 신뢰성까지 평가했습니다.
+          </p>
+          <div class="tags">
+            <span class="tag">RAG</span><span class="tag">RAGAS</span><span class="tag">LLM</span>
+            <span class="tag">Data Evaluation</span><span class="tag">Real-time</span>
+          </div>
+        </div>
+        <div class="result">USC 한·미 해커톤 3위<br>Accuracy 83.78%</div>
+      </article>
+
+      <article class="project">
+        <div class="project-index">02</div>
+        <div>
+          <h3>또랑 (Ttorang)</h3>
+          <div class="subtitle">익명 발표 피드백 웹 서비스</div>
+          <p>
+            발표 영상과 슬라이드를 보며 익명 피드백을 남기고 공유할 수 있는 서비스입니다.
+            React·TypeScript 기반으로 피드백 UI, 영상/슬라이드 동기화, 공유 기능 개발에 참여했습니다.
+          </p>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">TypeScript</span>
+            <span class="tag">Frontend</span><span class="tag">Collaboration</span>
+          </div>
+        </div>
+        <div class="result">UMC Demo Day 2위<br>5개월 개발</div>
+      </article>
+
+      <article class="project">
+        <div class="project-index">03</div>
+        <div>
+          <h3>Steam Review Analysis</h3>
+          <div class="subtitle">게임 리뷰 속성·감성 분석 및 평점 영향 분석</div>
+          <p>
+            사용자 리뷰를 속성 단위로 분리하고 감성을 분류해 어떤 요소가 실제 평점에 영향을 주는지 분석했습니다.
+            비정형 텍스트를 구조화된 데이터로 변환하고 의미 있는 지표로 연결하는 경험을 쌓았습니다.
+          </p>
+          <div class="tags">
+            <span class="tag">NLP</span><span class="tag">ABSA</span>
+            <span class="tag">KcELECTRA</span><span class="tag">Data Analysis</span>
+          </div>
+        </div>
+        <div class="result">3개월 프로젝트</div>
+      </article>
+
+      <article class="project">
+        <div class="project-index">04</div>
+        <div>
+          <h3>Archive</h3>
+          <div class="subtitle">개인 취향 아카이빙 웹 서비스</div>
+          <p>
+            YouTube 콘텐츠를 검색·재생하고 폴더별로 저장하며 감상 기록을 남기는 개인 웹 서비스를 개발했습니다.
+            React 기반 UI부터 Supabase 데이터 구조와 인증, 향후 FastAPI 게이트웨이 구조까지 확장하고 있습니다.
+          </p>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">Vite</span>
+            <span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">FastAPI</span>
+          </div>
+        </div>
+        <div class="result">개인 사이드 프로젝트</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-label">04 · Skills</div>
+      <h2>기술 스택</h2>
+      <div class="skills">
+        <div class="skill-box">
+          <h3>LANGUAGE</h3>
+          <ul><li>Python</li><li>JavaScript / TypeScript</li><li>SQL</li><li>HTML / CSS</li></ul>
+        </div>
+        <div class="skill-box">
+          <h3>FRONTEND</h3>
+          <ul><li>React</li><li>Vite</li><li>Responsive UI</li><li>REST API Integration</li></ul>
+        </div>
+        <div class="skill-box">
+          <h3>BACKEND / DATA</h3>
+          <ul><li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>JWT / Auth</li></ul>
+        </div>
+        <div class="skill-box">
+          <h3>AI / TOOLS</h3>
+          <ul><li>RAG / RAGAS</li><li>NLP / ML</li><li>Git / GitHub</li><li>Jupyter / VS Code</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-label">05 · Education & Experience</div>
+      <h2>배우고 도전한 과정</h2>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="date">Soongsil University</div>
+          <h3>AI소프트웨어학부 · B.S. 과정</h3>
+          <p>소프트웨어 개발, 머신러닝, 데이터 분석, 분산 시스템 등 컴퓨터공학 및 AI 기반 역량 학습</p>
+        </div>
+        <div class="time-item">
+          <div class="date">JUL 2026 · University of Southern California</div>
+          <h3>Artificial Intelligence & Data Science Summer Program</h3>
+          <p>AI·Data Science 수업, 전문가 세미나, 산업 투어 및 한·미 연합 해커톤 참여</p>
+        </div>
+        <div class="time-item">
+          <div class="date">JUN 2026</div>
+          <h3>TOPCIT Level 3</h3>
+          <p>소프트웨어 및 IT 실무 역량 평가</p>
+        </div>
+        <div class="time-item">
+          <div class="date">REPUBLIC OF KOREA ARMY</div>
+          <h3>특수전사령부 복무 · 공수기본 자격</h3>
+          <p>책임감, 팀워크, 제한된 환경에서의 문제 해결과 실행 경험</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="section-label">06 · Contact</div>
+        <h2>기술을 통해 금융 서비스를 더 안정적이고 신뢰할 수 있게 만드는 개발자가 되겠습니다.</h2>
+        <p class="section-desc">신입 개발자로서 빠르게 배우고, 코드와 데이터로 문제를 끝까지 해결하는 사람을 지향합니다.</p>
+        <div class="contact-links">
+          <a class="btn primary" href="https://github.com/wonellyho" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://glass-thorium-828.notion.site/26-1-3b7c82e15505804cbd30d15626f99741?pvs=74" target="_blank" rel="noopener">Notion Portfolio</a>
+          <a class="btn" href="mailto:your-email@example.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 WONHO. Built for Financial IT Developer applications.</div>
+</footer>
+</body>
+</html>
