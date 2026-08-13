@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="금융권 개발자를 준비하는 AI·Software 전공자의 개발 포트폴리오" />
-  <title>WONHO | Financial IT Developer Portfolio</title>
+  <meta name="description" content="금융권 개발자를 준비하는 학생을 위한 기술 스택·도메인 지식·프로젝트·학습 순서 로드맵" />
+  <title>금융권 개발자 준비 로드맵</title>
   <style>
     :root{
       --bg:#07111f;
@@ -16,6 +16,7 @@
       --primary:#4da3ff;
       --accent:#67e8c7;
       --warning:#ffd166;
+      --danger:#ff8686;
       --max:1120px;
     }
     *{box-sizing:border-box}
@@ -42,10 +43,10 @@
     }
     .brand{font-weight:800;letter-spacing:.04em}
     .brand span{color:var(--primary)}
-    .nav-links{display:flex;gap:22px;color:var(--muted);font-size:14px}
+    .nav-links{display:flex;gap:20px;color:var(--muted);font-size:13.5px;flex-wrap:wrap}
     .nav-links a:hover{color:var(--text)}
     .hero{
-      min-height:76vh;display:grid;grid-template-columns:1.28fr .72fr;
+      min-height:72vh;display:grid;grid-template-columns:1.28fr .72fr;
       align-items:center;gap:64px;padding:84px 0 56px;
     }
     .eyebrow{
@@ -53,9 +54,9 @@
       border:1px solid var(--line);color:var(--accent);background:rgba(103,232,199,.05);
       font-size:13px;font-weight:700;
     }
-    h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:22px 0 22px;letter-spacing:-.045em}
+    h1{font-size:clamp(38px,6.4vw,66px);line-height:1.14;margin:22px 0 22px;letter-spacing:-.04em}
     h1 .highlight{color:var(--primary)}
-    .hero-copy{font-size:18px;color:#c5d1df;max-width:720px}
+    .hero-copy{font-size:17px;color:#c5d1df;max-width:720px}
     .hero-copy strong{color:#fff}
     .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
     .btn{
@@ -74,18 +75,54 @@
     .terminal .key{color:var(--primary)} .terminal .val{color:var(--accent)}
     section{padding:76px 0}
     .section-label{color:var(--primary);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-    h2{font-size:34px;margin:8px 0 12px;letter-spacing:-.025em}
+    h2{font-size:32px;margin:8px 0 12px;letter-spacing:-.02em}
     .section-desc{color:var(--muted);max-width:760px;margin-bottom:30px}
+    .callout{
+      margin-top:22px;padding:16px 20px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(77,163,255,.06);color:#dce6f2;font-size:14.5px
+    }
+    .callout strong{color:var(--accent)}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .card{
       background:linear-gradient(180deg, rgba(18,36,58,.92), rgba(13,26,43,.86));
       border:1px solid var(--line);border-radius:16px;padding:24px;
     }
-    .card h3{margin:4px 0 10px;font-size:20px}
-    .card p{color:var(--muted);margin:0}
+    .card h3{margin:4px 0 10px;font-size:18px}
+    .card p{color:var(--muted);margin:0;font-size:14.5px}
+    .card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+    .card li+li{margin-top:4px}
     .icon{
       width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
       background:rgba(77,163,255,.12);color:var(--primary);font-weight:900;margin-bottom:16px
+    }
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+    table{width:100%;border-collapse:collapse;min-width:640px}
+    thead th{
+      text-align:left;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+      color:var(--primary);padding:14px 18px;background:rgba(77,163,255,.06);
+      border-bottom:1px solid var(--line);white-space:nowrap
+    }
+    tbody td{padding:16px 18px;border-bottom:1px solid var(--line);color:#ced8e4;font-size:14.5px;vertical-align:top}
+    tbody tr:last-child td{border-bottom:none}
+    tbody td:first-child{color:#fff;font-weight:700;white-space:nowrap}
+    .project{
+      display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;
+      padding:28px 0;border-top:1px solid var(--line)
+    }
+    .project:last-child{border-bottom:1px solid var(--line)}
+    .project-index{font-size:34px;font-weight:900;color:#294766}
+    .project h3{margin:0 0 4px;font-size:22px}
+    .project .subtitle{color:var(--accent);font-size:14px;font-weight:700;margin-bottom:10px}
+    .project p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+    .tag{
+      padding:5px 9px;border-radius:7px;background:#102741;border:1px solid #23466b;
+      color:#bcd9f8;font-size:12px
+    }
+    .diagram{
+      font-family:"SFMono-Regular",Consolas,monospace;font-size:13px;color:#a9b8ca;
+      background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;
+      padding:14px 18px;white-space:pre;overflow-x:auto;line-height:1.55
     }
     .focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
     .focus-item{
@@ -93,69 +130,71 @@
       background:rgba(255,255,255,.025);border-radius:0 14px 14px 0
     }
     .focus-item small{color:var(--accent);font-weight:800}
-    .focus-item h3{margin:5px 0 8px}.focus-item p{color:var(--muted);margin:0}
-    .project{
-      display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:start;
-      padding:28px 0;border-top:1px solid var(--line)
+    .focus-item h3{margin:5px 0 8px}.focus-item p{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+    .focus-item ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px}
+    .roadmap-flow{
+      display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:36px
     }
-    .project:last-child{border-bottom:1px solid var(--line)}
-    .project-index{font-size:34px;font-weight:900;color:#294766}
-    .project h3{margin:0 0 4px;font-size:24px}
-    .project .subtitle{color:var(--accent);font-size:14px;font-weight:700;margin-bottom:10px}
-    .project p{color:var(--muted);margin:0 0 14px}
-    .tags{display:flex;flex-wrap:wrap;gap:7px}
-    .tag{
-      padding:5px 9px;border-radius:7px;background:#102741;border:1px solid #23466b;
-      color:#bcd9f8;font-size:12px
+    .roadmap-step{
+      padding:10px 16px;border-radius:10px;border:1px solid var(--line);
+      background:rgba(255,255,255,.02);font-size:13.5px;font-weight:700;color:#dce6f2;white-space:nowrap
     }
-    .result{
-      text-align:right;min-width:145px;color:var(--warning);font-size:13px;font-weight:800
-    }
+    .roadmap-arrow{color:var(--primary);font-weight:900}
     .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
     .skill-box{border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(255,255,255,.02)}
     .skill-box h3{font-size:15px;color:var(--primary);margin:0 0 12px}
     .skill-box ul{list-style:none;padding:0;margin:0;color:#ced8e4;font-size:14px}
     .skill-box li+li{margin-top:7px}
-    .timeline{position:relative;margin-left:8px}
-    .timeline:before{content:"";position:absolute;left:5px;top:8px;bottom:10px;width:1px;background:var(--line)}
-    .time-item{position:relative;padding-left:34px;margin-bottom:28px}
-    .time-item:before{
-      content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;
-      background:var(--primary);box-shadow:0 0 0 5px rgba(77,163,255,.10)
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+    .compare-box{border-radius:14px;border:1px solid var(--line);padding:18px 20px;font-size:14px;font-family:"SFMono-Regular",Consolas,monospace;line-height:1.6;white-space:pre-wrap}
+    .compare-box.bad{background:rgba(255,134,134,.06);border-color:rgba(255,134,134,.28);color:#f4c2c2}
+    .compare-box.good{background:rgba(103,232,199,.06);border-color:rgba(103,232,199,.28);color:#cdf3e6}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+    .tag-cloud span{
+      padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(255,255,255,.02);color:#dce6f2;font-size:13.5px;font-weight:700
     }
-    .time-item .date{color:var(--accent);font-size:13px;font-weight:800}
-    .time-item h3{margin:2px 0}.time-item p{margin:0;color:var(--muted)}
+    blockquote{
+      margin:20px 0 0;padding:20px 24px;border-left:3px solid var(--accent);
+      background:rgba(103,232,199,.05);border-radius:0 14px 14px 0;font-size:17px;color:#fff;font-weight:700
+    }
     .contact{
       border:1px solid var(--line);border-radius:22px;padding:38px;
       background:linear-gradient(120deg,rgba(77,163,255,.09),rgba(103,232,199,.05))
     }
     .contact h2{max-width:760px}
     .contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .repo-tree{
+      font-family:"SFMono-Regular",Consolas,monospace;font-size:13.5px;color:#a9b8ca;
+      background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;
+      padding:16px 20px;white-space:pre;margin-top:16px;overflow-x:auto
+    }
     footer{padding:30px 0 48px;color:#6f849d;font-size:13px}
     @media(max-width:880px){
       .hero{grid-template-columns:1fr;gap:30px}.hero{padding-top:62px}
       .grid,.skills{grid-template-columns:1fr 1fr}
-      .project{grid-template-columns:60px 1fr}.result{grid-column:2;text-align:left}
-      .focus-grid{grid-template-columns:1fr}
+      .project{grid-template-columns:60px 1fr}
+      .focus-grid,.compare{grid-template-columns:1fr}
     }
     @media(max-width:620px){
       .wrap{width:min(var(--max),calc(100% - 26px))}
       .nav-links{display:none}.grid,.skills{grid-template-columns:1fr}
-      .project{grid-template-columns:1fr;gap:8px}.project-index{font-size:18px}.result{grid-column:auto}
-      h2{font-size:29px}.contact{padding:26px}
+      .project{grid-template-columns:1fr;gap:8px}.project-index{font-size:18px}
+      h2{font-size:27px}.contact{padding:26px}
     }
   </style>
 </head>
 <body>
 <nav>
   <div class="wrap nav-inner">
-    <div class="brand">WONHO<span>.DEV</span></div>
+    <div class="brand">FIN<span>·ROADMAP</span></div>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+      <a href="#tech">핵심 기술</a>
+      <a href="#domain">금융 도메인</a>
+      <a href="#projects">추천 프로젝트</a>
+      <a href="#core">핵심 이슈</a>
+      <a href="#roadmap">학습 로드맵</a>
+      <a href="#goal">최종 역량</a>
     </div>
   </div>
 </nav>
@@ -164,234 +203,326 @@
   <div class="wrap">
     <header class="hero">
       <div>
-        <div class="eyebrow">FINANCIAL IT · SOFTWARE · DATA / AI</div>
-        <h1>신뢰할 수 있는 시스템을 만드는<br><span class="highlight">금융 IT 개발자</span>를 준비합니다.</h1>
+        <div class="eyebrow">FINANCIAL IT DEVELOPER ROADMAP</div>
+        <h1>금융권 개발자를 준비하는<br><span class="highlight">기술 스택 &amp; 학습 로드맵</span></h1>
         <p class="hero-copy">
-          AI소프트웨어를 전공하며 <strong>웹 서비스 개발, 데이터 분석, AI 시스템 구현</strong>을 경험했습니다.
-          금융 서비스에서 중요한 정확성·신뢰성·사용자 경험을 기술로 개선하는 개발자가 되는 것이 목표입니다.
+          금융권 개발자를 준비하는 학생을 위한 <strong>기술 스택·도메인 지식·프로젝트·학습 순서</strong>를 정리한 페이지입니다.
+          단순히 금융 서비스를 흉내 내는 프로젝트보다, 실제 금융 시스템에서 중요하게 다뤄지는
+          <strong>트랜잭션, 데이터 정합성, 동시성, 장애 처리, 보안, 대용량 데이터 처리</strong> 등의 역량을
+          어떻게 준비하면 좋은지 정리했습니다.
         </p>
         <div class="cta">
-          <a class="btn primary" href="#projects">프로젝트 보기</a>
-          <a class="btn" href="https://github.com/wonellyho" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="#contact">Contact</a>
+          <a class="btn primary" href="#roadmap">로드맵 보기</a>
+          <a class="btn" href="#projects">추천 프로젝트</a>
+          <a class="btn" href="https://github.com/wonellyho/my-app" target="_blank" rel="noopener">GitHub Repo</a>
         </div>
       </div>
 
-      <aside class="terminal" aria-label="Developer profile">
+      <aside class="terminal" aria-label="Roadmap summary">
         <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        <pre><span class="key">const</span> candidate = {
-  major: <span class="val">"AI Software"</span>,
-  target: <span class="val">"Financial IT Developer"</span>,
-  strengths: [
-    <span class="val">"Web Development"</span>,
-    <span class="val">"Data / AI"</span>,
-    <span class="val">"Problem Solving"</span>,
-    <span class="val">"Collaboration"</span>
+        <pre><span class="key">const</span> roadmap = {
+  stack: [
+    <span class="val">"Java"</span>, <span class="val">"Spring Boot"</span>,
+    <span class="val">"SQL / RDBMS"</span>, <span class="val">"Redis"</span>, <span class="val">"Kafka"</span>
   ],
-  principle:
-    <span class="val">"Reliable systems, clear evidence."</span>
+  focus: [
+    <span class="val">"Transaction"</span>,
+    <span class="val">"Concurrency"</span>,
+    <span class="val">"Idempotency"</span>,
+    <span class="val">"장애 처리"</span>
+  ],
+  goal:
+    <span class="val">"금융 거래가 안전하고 정확하게 처리되도록 설계할 수 있는 개발자"</span>
 };</pre>
       </aside>
     </header>
   </div>
 
-  <section id="about">
+  <section id="tech">
     <div class="wrap">
-      <div class="section-label">01 · About</div>
-      <h2>금융 IT에서 제가 중요하게 보는 것</h2>
-      <p class="section-desc">
-        금융권 개발자는 기능을 빠르게 만드는 것뿐 아니라 데이터의 정확성, 장애에 대한 대응,
-        보안과 권한, 그리고 사용자가 믿고 사용할 수 있는 서비스를 함께 고민해야 한다고 생각합니다.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">01</div>
-          <h3>Reliability</h3>
-          <p>정확한 결과와 근거가 필요한 AI 프로젝트를 경험하며, 결과를 검증하고 신뢰성을 평가하는 과정을 학습했습니다.</p>
-        </article>
-        <article class="card">
-          <div class="icon">02</div>
-          <h3>Data-driven</h3>
-          <p>텍스트 분석, 분류 모델, RAG 평가 등 데이터 기반 프로젝트를 통해 문제를 수치와 근거로 바라보는 훈련을 해왔습니다.</p>
-        </article>
-        <article class="card">
-          <div class="icon">03</div>
-          <h3>User-centered</h3>
-          <p>여러 웹 서비스의 UI와 사용자 흐름을 직접 구현하며 실제 사용자가 이해하고 사용할 수 있는 제품 경험을 고민했습니다.</p>
-        </article>
+      <div class="section-label">01 · Core Tech Stack</div>
+      <h2>금융권 개발자 핵심 기술</h2>
+      <p class="section-desc">금융권 백엔드 개발을 기준으로 우선적으로 준비하면 좋은 기술을 정리했습니다.</p>
+      <div class="skills">
+        <div class="skill-box">
+          <h3>LANGUAGE &amp; FRAMEWORK</h3>
+          <ul><li>Java</li><li>Spring Boot</li><li>SQL / RDBMS</li></ul>
+        </div>
+        <div class="skill-box">
+          <h3>COMPUTER SCIENCE</h3>
+          <ul><li>자료구조 / 알고리즘</li><li>운영체제</li><li>네트워크</li><li>데이터베이스</li></ul>
+        </div>
+        <div class="skill-box">
+          <h3>INFRA &amp; TOOLING</h3>
+          <ul><li>Linux / Git</li><li>Testing</li><li>Docker / CI-CD</li></ul>
+        </div>
+        <div class="skill-box">
+          <h3>AUTH &amp; SCALE</h3>
+          <ul><li>Authentication / Authorization</li><li>Redis</li><li>Kafka</li></ul>
+        </div>
       </div>
+      <div class="callout">특히 금융 서비스에서는 단순 CRUD 구현보다 <strong>Transaction과 데이터 정합성</strong>에 대한 이해가 중요합니다.</div>
     </div>
   </section>
 
-  <section>
+  <section id="domain">
     <div class="wrap">
-      <div class="section-label">02 · Financial IT Focus</div>
-      <h2>금융권 개발자로 확장하고 있는 역량</h2>
-      <div class="focus-grid">
-        <div class="focus-item">
-          <small>BACKEND & SYSTEM</small>
-          <h3>거래 시스템 관점의 안정성</h3>
-          <p>API, 인증, 데이터베이스, 예외 처리와 같은 백엔드 기초를 강화하며 금융 서비스에 필요한 안정적인 시스템 설계를 학습하고 있습니다.</p>
-        </div>
-        <div class="focus-item">
-          <small>DATABASE</small>
-          <h3>데이터 정합성과 SQL</h3>
-          <p>정확한 데이터 조회·변경과 관계형 데이터 모델링을 금융 IT의 핵심 기반 역량으로 두고 SQL 및 DB 설계 역량을 강화하고 있습니다.</p>
-        </div>
-        <div class="focus-item">
-          <small>SECURITY</small>
-          <h3>인증·인가와 보안 의식</h3>
-          <p>JWT 검증, 권한 관리, API 접근 제어 등 웹 서비스 경험을 바탕으로 개인정보와 금융 데이터를 다루는 보안 관점을 넓히고 있습니다.</p>
-        </div>
-        <div class="focus-item">
-          <small>AI & FINANCE</small>
-          <h3>AI를 실제 금융 서비스에 연결</h3>
-          <p>AI 모델 자체보다 평가 가능성, 설명 가능성, 업무 효율화에 집중하며 향후 금융 데이터 분석·리스크·고객 서비스 영역으로 확장하고자 합니다.</p>
-        </div>
+      <div class="section-label">02 · Financial Domain</div>
+      <h2>금융 도메인</h2>
+      <p class="section-desc">개발자가 기본적으로 이해하면 좋은 금융 서비스의 구조를 정리했습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>영역</th><th>주요 개념</th><th>개발 관점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>계좌 / 원장</td><td>잔액, 입출금, 거래내역</td><td>Transaction, Lock, 데이터 정합성</td></tr>
+            <tr><td>지급결제</td><td>이체, 결제, 승인, 취소</td><td>API 연동, Retry, Idempotency</td></tr>
+            <tr><td>대출</td><td>원금, 이자, 상환, 연체</td><td>계산 로직, Batch</td></tr>
+            <tr><td>예금 / 적금</td><td>금리, 만기, 이자</td><td>비즈니스 로직, 날짜 처리</td></tr>
+            <tr><td>증권</td><td>주문, 체결, 잔고</td><td>실시간 처리, 순서 보장</td></tr>
+            <tr><td>인증 / 보안</td><td>본인인증, 접근권한</td><td>OAuth2, JWT, 권한 관리</td></tr>
+            <tr><td>회계 / 정산</td><td>거래 기록, 결산</td><td>대량 SQL, Batch, 데이터 검증</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
-      <div class="section-label">03 · Selected Projects</div>
-      <h2>문제를 정의하고 구현한 프로젝트</h2>
-      <p class="section-desc">금융과 직접적으로 동일한 도메인은 아니지만, 신뢰성·데이터 처리·서비스 구현이라는 금융 IT의 핵심 역량과 연결되는 경험을 선별했습니다.</p>
+      <div class="section-label">03 · Recommended Projects</div>
+      <h2>추천 프로젝트</h2>
+      <p class="section-desc">금융권 개발자를 준비하면서 단계적으로 만들어볼 만한 프로젝트를 정리했습니다.</p>
 
       <article class="project">
         <div class="project-index">01</div>
         <div>
-          <h3>LiveFact</h3>
-          <div class="subtitle">실시간 스트리밍 콘텐츠 팩트체킹 서비스</div>
-          <p>
-            영상 속 주장(Claim)을 추출하고 신뢰 가능한 자료를 검색해 판단과 근거를 제공하는 시스템을 구현했습니다.
-            단순 정확도뿐 아니라 RAGAS를 활용해 근거 검색과 답변의 신뢰성까지 평가했습니다.
-          </p>
+          <h3>인터넷뱅킹 API</h3>
+          <div class="subtitle">LEVEL 1 · 간단한 계좌 시스템 구현</div>
+          <p>회원 관리, 계좌 생성, 입금 / 출금, 계좌이체, 거래내역 조회 기능을 구현합니다.</p>
           <div class="tags">
-            <span class="tag">RAG</span><span class="tag">RAGAS</span><span class="tag">LLM</span>
-            <span class="tag">Data Evaluation</span><span class="tag">Real-time</span>
+            <span class="tag">Spring Boot</span><span class="tag">MySQL / PostgreSQL</span><span class="tag">Transaction</span>
           </div>
         </div>
-        <div class="result">USC 한·미 해커톤 3위<br>Accuracy 83.78%</div>
       </article>
 
       <article class="project">
         <div class="project-index">02</div>
         <div>
-          <h3>또랑 (Ttorang)</h3>
-          <div class="subtitle">익명 발표 피드백 웹 서비스</div>
-          <p>
-            발표 영상과 슬라이드를 보며 익명 피드백을 남기고 공유할 수 있는 서비스입니다.
-            React·TypeScript 기반으로 피드백 UI, 영상/슬라이드 동기화, 공유 기능 개발에 참여했습니다.
-          </p>
+          <h3>동시성을 고려한 계좌이체 시스템</h3>
+          <div class="subtitle">LEVEL 2 · 동일 계좌 동시 요청 처리</div>
+          <p>동일한 계좌에 여러 요청이 동시에 들어오는 상황을 처리합니다.</p>
           <div class="tags">
-            <span class="tag">React</span><span class="tag">TypeScript</span>
-            <span class="tag">Frontend</span><span class="tag">Collaboration</span>
+            <span class="tag">DB Lock</span><span class="tag">Isolation Level</span>
+            <span class="tag">Optimistic Lock</span><span class="tag">Pessimistic Lock</span>
+            <span class="tag">중복 요청 방지</span><span class="tag">Concurrency Test</span>
           </div>
         </div>
-        <div class="result">UMC Demo Day 2위<br>5개월 개발</div>
       </article>
 
       <article class="project">
         <div class="project-index">03</div>
         <div>
-          <h3>Steam Review Analysis</h3>
-          <div class="subtitle">게임 리뷰 속성·감성 분석 및 평점 영향 분석</div>
-          <p>
-            사용자 리뷰를 속성 단위로 분리하고 감성을 분류해 어떤 요소가 실제 평점에 영향을 주는지 분석했습니다.
-            비정형 텍스트를 구조화된 데이터로 변환하고 의미 있는 지표로 연결하는 경험을 쌓았습니다.
-          </p>
+          <h3>결제 승인 / 취소 / 정산 시스템</h3>
+          <div class="subtitle">LEVEL 3 · 결제 실패 상황 대응</div>
+          <p>실제 결제 시스템에서 발생할 수 있는 실패 상황을 고려합니다.</p>
           <div class="tags">
-            <span class="tag">NLP</span><span class="tag">ABSA</span>
-            <span class="tag">KcELECTRA</span><span class="tag">Data Analysis</span>
+            <span class="tag">Idempotency Key</span><span class="tag">Retry</span><span class="tag">Timeout</span>
+            <span class="tag">결제 상태 관리</span><span class="tag">실패 거래 처리</span><span class="tag">Spring Batch</span>
           </div>
         </div>
-        <div class="result">3개월 프로젝트</div>
       </article>
 
       <article class="project">
         <div class="project-index">04</div>
         <div>
-          <h3>Archive</h3>
-          <div class="subtitle">개인 취향 아카이빙 웹 서비스</div>
-          <p>
-            YouTube 콘텐츠를 검색·재생하고 폴더별로 저장하며 감상 기록을 남기는 개인 웹 서비스를 개발했습니다.
-            React 기반 UI부터 Supabase 데이터 구조와 인증, 향후 FastAPI 게이트웨이 구조까지 확장하고 있습니다.
-          </p>
+          <h3>대용량 거래 데이터 처리</h3>
+          <div class="subtitle">LEVEL 4 · 성능 개선</div>
+          <p>대량의 거래 데이터를 생성하고 성능을 개선해봅니다.</p>
           <div class="tags">
-            <span class="tag">React</span><span class="tag">Vite</span>
-            <span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">FastAPI</span>
+            <span class="tag">Index</span><span class="tag">Query Tuning</span><span class="tag">Pagination</span>
+            <span class="tag">Spring Batch</span><span class="tag">부하 테스트</span><span class="tag">성능 측정</span>
           </div>
         </div>
-        <div class="result">개인 사이드 프로젝트</div>
+      </article>
+
+      <article class="project">
+        <div class="project-index">05</div>
+        <div>
+          <h3>이벤트 기반 금융 시스템</h3>
+          <div class="subtitle">LEVEL 5 · 거래 이후 비동기 처리</div>
+          <p>거래 이후 발생하는 작업을 비동기로 처리합니다.</p>
+          <div class="diagram">계좌이체 완료
+      ↓
+Transaction Event
+      ↓
+Kafka
+ ├─ 알림 서비스
+ ├─ 거래 분석
+ └─ 포인트 시스템</div>
+          <div class="tags" style="margin-top:14px">
+            <span class="tag">Kafka</span><span class="tag">Event-driven Architecture</span>
+            <span class="tag">Consumer</span><span class="tag">Event 중복 처리</span><span class="tag">장애 복구</span>
+          </div>
+        </div>
       </article>
     </div>
   </section>
 
-  <section id="skills">
+  <section id="core">
     <div class="wrap">
-      <div class="section-label">04 · Skills</div>
-      <h2>기술 스택</h2>
-      <div class="skills">
-        <div class="skill-box">
-          <h3>LANGUAGE</h3>
-          <ul><li>Python</li><li>JavaScript / TypeScript</li><li>SQL</li><li>HTML / CSS</li></ul>
+      <div class="section-label">04 · Critical Concerns</div>
+      <h2>금융 시스템에서 특히 중요한 것</h2>
+      <p class="section-desc">금융 서비스에서는 기능 구현뿐 아니라 다음 문제를 함께 고민해야 합니다.</p>
+      <div class="focus-grid">
+        <div class="focus-item">
+          <small>DATA CONSISTENCY</small>
+          <h3>데이터 정합성</h3>
+          <div class="diagram">송금 요청
+↓
+출금
+↓
+입금</div>
+          <p style="margin-top:12px">출금은 성공했지만 입금이 실패하는 상황이 발생하면 안 됩니다. 따라서 Transaction을 통해 여러 작업을 하나의 작업처럼 처리해야 합니다.</p>
         </div>
-        <div class="skill-box">
-          <h3>FRONTEND</h3>
-          <ul><li>React</li><li>Vite</li><li>Responsive UI</li><li>REST API Integration</li></ul>
+        <div class="focus-item">
+          <small>CONCURRENCY</small>
+          <h3>동시성</h3>
+          <div class="diagram">현재 잔액: 10,000원
+
+요청 A → 8,000원 출금
+요청 B → 8,000원 출금</div>
+          <p style="margin-top:12px">잘못 구현하면 잔액 이상의 금액이 출금될 수도 있습니다. 이를 해결하기 위해 다음 개념을 사용할 수 있습니다.</p>
+          <ul><li>DB Lock</li><li>Optimistic Lock</li><li>Pessimistic Lock</li><li>Isolation Level</li></ul>
         </div>
-        <div class="skill-box">
-          <h3>BACKEND / DATA</h3>
-          <ul><li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>JWT / Auth</li></ul>
+        <div class="focus-item">
+          <small>IDEMPOTENCY</small>
+          <h3>중복 요청 방지</h3>
+          <div class="diagram">POST /transfer
+
+Request
+↓
+Network Timeout
+↓
+Client Retry
+↓
+같은 거래가 다시 실행되면?</div>
+          <p style="margin-top:12px">사용자가 송금 버튼을 여러 번 누르거나 네트워크 문제로 동일 요청이 반복되더라도 거래가 한 번만 수행되어야 합니다.</p>
         </div>
-        <div class="skill-box">
-          <h3>AI / TOOLS</h3>
-          <ul><li>RAG / RAGAS</li><li>NLP / ML</li><li>Git / GitHub</li><li>Jupyter / VS Code</li></ul>
+        <div class="focus-item">
+          <small>FAILURE HANDLING</small>
+          <h3>장애 처리</h3>
+          <p>외부 기관이나 다른 서버와 통신하는 과정에서는 언제든 실패가 발생할 수 있습니다. 다음과 같은 상황을 고려해야 합니다.</p>
+          <ul><li>Timeout</li><li>Retry</li><li>Circuit Breaker</li><li>Dead Letter Queue</li><li>Transaction Rollback</li><li>실패 거래 재처리</li></ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-label">05 · Learning Roadmap</div>
+      <h2>학습 로드맵</h2>
+      <div class="roadmap-flow">
+        <span class="roadmap-step">STEP 1 · Java + CS 기본기</span><span class="roadmap-arrow">→</span>
+        <span class="roadmap-step">STEP 2 · Spring Boot + SQL</span><span class="roadmap-arrow">→</span>
+        <span class="roadmap-step">STEP 3 · 금융 도메인 프로젝트</span><span class="roadmap-arrow">→</span>
+        <span class="roadmap-step">STEP 4 · Transaction / Concurrency</span><span class="roadmap-arrow">→</span>
+        <span class="roadmap-step">STEP 5 · 배포 / 로그 / 모니터링</span><span class="roadmap-arrow">→</span>
+        <span class="roadmap-step">STEP 6 · Redis / Kafka / Batch</span><span class="roadmap-arrow">→</span>
+        <span class="roadmap-step">STEP 7 · 대용량 금융 시스템</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">1</div>
+          <h3>Java + CS</h3>
+          <ul><li>Java</li><li>객체지향</li><li>자료구조 / 알고리즘</li><li>운영체제</li><li>네트워크</li><li>데이터베이스</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon">2</div>
+          <h3>Spring Boot + SQL</h3>
+          <ul><li>REST API</li><li>Spring MVC</li><li>JPA</li><li>SQL</li><li>Transaction</li><li>Validation</li><li>Exception Handling</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon">3</div>
+          <h3>금융 프로젝트</h3>
+          <p>계좌이체나 결제처럼 <strong style="color:#fff">돈의 흐름이 존재하는 서비스</strong>를 직접 구현합니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon">4</div>
+          <h3>안정성</h3>
+          <p>프로젝트에 다음 문제를 추가합니다.</p>
+          <ul><li>동시 요청</li><li>중복 요청</li><li>서버 오류</li><li>DB 오류</li><li>외부 API 오류</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon">5</div>
+          <h3>운영 경험</h3>
+          <p>서비스를 직접 배포하고 운영해봅니다.</p>
+          <ul><li>Docker</li><li>Cloud</li><li>CI/CD</li><li>Logging</li><li>Monitoring</li><li>Load Test</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon">6</div>
+          <h3>분산 시스템</h3>
+          <p>필요에 따라 다음 기술을 학습합니다.</p>
+          <ul><li>Redis</li><li>Kafka</li><li>Spring Batch</li><li>Kubernetes</li></ul>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="experience">
     <div class="wrap">
-      <div class="section-label">05 · Education & Experience</div>
-      <h2>배우고 도전한 과정</h2>
-      <div class="timeline">
-        <div class="time-item">
-          <div class="date">Soongsil University</div>
-          <h3>AI소프트웨어학부 · B.S. 과정</h3>
-          <p>소프트웨어 개발, 머신러닝, 데이터 분석, 분산 시스템 등 컴퓨터공학 및 AI 기반 역량 학습</p>
-        </div>
-        <div class="time-item">
-          <div class="date">JUL 2026 · University of Southern California</div>
-          <h3>Artificial Intelligence & Data Science Summer Program</h3>
-          <p>AI·Data Science 수업, 전문가 세미나, 산업 투어 및 한·미 연합 해커톤 참여</p>
-        </div>
-        <div class="time-item">
-          <div class="date">JUN 2026</div>
-          <h3>TOPCIT Level 3</h3>
-          <p>소프트웨어 및 IT 실무 역량 평가</p>
-        </div>
-        <div class="time-item">
-          <div class="date">REPUBLIC OF KOREA ARMY</div>
-          <h3>특수전사령부 복무 · 공수기본 자격</h3>
-          <p>책임감, 팀워크, 제한된 환경에서의 문제 해결과 실행 경험</p>
-        </div>
+      <div class="section-label">06 · Good Experience</div>
+      <h2>금융권 개발자를 준비하며 쌓으면 좋은 경험</h2>
+      <p class="section-desc">기술 스택의 개수보다 <strong style="color:#fff">문제를 해결한 경험</strong>을 만드는 것이 중요합니다. 좋은 경험의 예:</p>
+      <div class="compare">
+        <div class="compare-box bad">❌ Spring Boot로 계좌이체 기능을 구현했다.</div>
+        <div class="compare-box good">⭕ 동시에 여러 송금 요청이 발생했을 때
+   잔액 정합성 문제가 발생하는 것을 확인했다.
+
+   DB Lock을 적용하여 해결했고,
+   동시성 테스트를 통해 정상적으로 동작하는 것을 검증했다.</div>
       </div>
+      <div class="compare">
+        <div class="compare-box bad">❌ MySQL을 사용했다.</div>
+        <div class="compare-box good">⭕ 거래 데이터가 증가하면서 조회 속도가 느려졌다.
+
+   실행계획을 분석하고 Index를 적용해
+   조회 성능을 개선했다.</div>
+      </div>
+      <p class="section-desc" style="margin-bottom:0">이처럼 <strong style="color:#fff">문제 → 원인 분석 → 해결 → 검증</strong> 과정이 드러나는 경험을 만드는 것이 목표입니다.</p>
+    </div>
+  </section>
+
+  <section id="goal">
+    <div class="wrap">
+      <div class="section-label">07 · Final Goal</div>
+      <h2>최종적으로 갖추고 싶은 역량</h2>
+      <div class="tag-cloud">
+        <span>Java</span><span>Spring Boot</span><span>SQL / RDBMS</span><span>Transaction</span>
+        <span>Concurrency</span><span>Testing</span><span>Security</span><span>Linux</span>
+        <span>Docker</span><span>CI/CD</span><span>Redis</span><span>Kafka</span>
+        <span>Spring Batch</span><span>Monitoring</span><span>Financial Domain</span>
+      </div>
+      <p class="section-desc" style="margin-bottom:0">단순히 Java/Spring을 사용할 줄 아는 개발자가 아니라,</p>
+      <blockquote>금융 거래가 안전하고 정확하게 처리되도록 설계할 수 있는 개발자를 목표로 합니다.</blockquote>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
       <div class="contact">
-        <div class="section-label">06 · Contact</div>
-        <h2>기술을 통해 금융 서비스를 더 안정적이고 신뢰할 수 있게 만드는 개발자가 되겠습니다.</h2>
-        <p class="section-desc">신입 개발자로서 빠르게 배우고, 코드와 데이터로 문제를 끝까지 해결하는 사람을 지향합니다.</p>
+        <div class="section-label">08 · Repository &amp; Deploy</div>
+        <h2>이 프로젝트는 GitHub Pages를 이용해 배포했습니다.</h2>
+        <p class="section-desc">index.html에 금융권 개발자 준비 로드맵 웹페이지가 구현되어 있습니다.</p>
+        <div class="repo-tree">my-app/
+│
+├── index.html
+└── README.md</div>
         <div class="contact-links">
-          <a class="btn primary" href="https://github.com/wonellyho" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://glass-thorium-828.notion.site/26-1-3b7c82e15505804cbd30d15626f99741?pvs=74" target="_blank" rel="noopener">Notion Portfolio</a>
-          <a class="btn" href="mailto:your-email@example.com">Email</a>
+          <a class="btn primary" href="https://wonellyho.github.io/my-app/" target="_blank" rel="noopener">Live Page</a>
+          <a class="btn" href="https://github.com/wonellyho/my-app" target="_blank" rel="noopener">GitHub Repo</a>
         </div>
       </div>
     </div>
@@ -399,7 +530,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 WONHO. Built for Financial IT Developer applications.</div>
+  <div class="wrap">© 2026 금융권 개발자 준비 로드맵. Built with GitHub Pages.</div>
 </footer>
 </body>
 </html>
