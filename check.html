@@ -270,7 +270,15 @@ function checkRent(input, cfg, label){
     status = worst(status, "maybe");
   }
 
-  return { status, reasons, amount:`월 최대 ${cfg.monthly}만원 · 최대 ${cfg.months}개월`, source: cfg.source, checkedAt: cfg.checkedAt };
+  let amount = `월 최대 ${cfg.monthly}만원 · 최대 ${cfg.months}개월`;
+  if(status !== "no"){
+    // 예상 수령액 = (실제 월세와 월 최대 지원액 중 작은 금액) × 지원 개월수
+    const monthlyAmount = Math.min(input.rent, cfg.monthly);
+    const total = monthlyAmount * cfg.months;
+    amount += ` (예상 수령액: 월 ${monthlyAmount}만원 × ${cfg.months}개월 = 총 ${total.toLocaleString()}만원)`;
+  }
+
+  return { status, reasons, amount, source: cfg.source, checkedAt: cfg.checkedAt };
 }
 
 function checkEi(input, cfg){
