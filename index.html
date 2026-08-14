@@ -192,6 +192,7 @@
       <a href="#tech">핵심 기술</a>
       <a href="#domain">금융 도메인</a>
       <a href="#projects">추천 프로젝트</a>
+      <a href="#portfolio">포트폴리오</a>
       <a href="#core">핵심 이슈</a>
       <a href="#roadmap">학습 로드맵</a>
       <a href="#goal">최종 역량</a>
@@ -370,9 +371,39 @@ Kafka
     </div>
   </section>
 
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-label">04 · Portfolio</div>
+      <h2>직접 만든 포트폴리오</h2>
+      <p class="section-desc">로드맵을 따라가며 실제로 만들어본 프로젝트입니다.</p>
+
+      <article class="project">
+        <div class="project-index">01</div>
+        <div>
+          <h3>청년정책 진단 (check)</h3>
+          <div class="subtitle">자격이 있어도 몰라서 놓치는 청년정책을 진단하는 웹앱</div>
+          <p>
+            나이·병역·거주지·보증금 등을 입력하면 <strong style="color:#fff">청년월세지원(정부·서울시)</strong>,
+            <strong style="color:#fff">구직급여(실업급여)</strong>, <strong style="color:#fff">장병내일준비적금</strong>
+            대상 여부를 대상/가능성 있음/대상 아님 3단계로 판정하고, 판정 근거와 출처·확인일을 함께 보여줍니다.
+            월세지원은 실제 월세와 월 최대 지원액 중 작은 금액 × 지원 개월수로 예상 수령액도 계산합니다.
+          </p>
+          <div class="tags">
+            <span class="tag">Vanilla JS</span><span class="tag">정책 데이터 원문 대조</span>
+            <span class="tag">판정 로직</span><span class="tag">출처·확인일 표시</span>
+          </div>
+          <div class="cta" style="margin-top:16px">
+            <a class="btn primary" href="check.html">진단해보기</a>
+            <a class="btn" href="data/청년정책.md">기준 데이터 보기</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="core">
     <div class="wrap">
-      <div class="section-label">04 · Critical Concerns</div>
+      <div class="section-label">05 · Critical Concerns</div>
       <h2>금융 시스템에서 특히 중요한 것</h2>
       <p class="section-desc">금융 서비스에서는 기능 구현뿐 아니라 다음 문제를 함께 고민해야 합니다.</p>
       <div class="focus-grid">
@@ -422,7 +453,7 @@ Client Retry
 
   <section id="roadmap">
     <div class="wrap">
-      <div class="section-label">05 · Learning Roadmap</div>
+      <div class="section-label">06 · Learning Roadmap</div>
       <h2>학습 로드맵</h2>
       <div class="roadmap-flow">
         <span class="roadmap-step">STEP 1 · Java + CS 기본기</span><span class="roadmap-arrow">→</span>
@@ -473,7 +504,7 @@ Client Retry
 
   <section id="experience">
     <div class="wrap">
-      <div class="section-label">06 · Good Experience</div>
+      <div class="section-label">07 · Good Experience</div>
       <h2>금융권 개발자를 준비하며 쌓으면 좋은 경험</h2>
       <p class="section-desc">기술 스택의 개수보다 <strong style="color:#fff">문제를 해결한 경험</strong>을 만드는 것이 중요합니다. 좋은 경험의 예:</p>
       <div class="compare">
@@ -497,7 +528,7 @@ Client Retry
 
   <section id="goal">
     <div class="wrap">
-      <div class="section-label">07 · Final Goal</div>
+      <div class="section-label">08 · Final Goal</div>
       <h2>최종적으로 갖추고 싶은 역량</h2>
       <div class="tag-cloud">
         <span>Java</span><span>Spring Boot</span><span>SQL / RDBMS</span><span>Transaction</span>
@@ -513,12 +544,15 @@ Client Retry
   <section id="contact">
     <div class="wrap">
       <div class="contact">
-        <div class="section-label">08 · Repository &amp; Deploy</div>
+        <div class="section-label">09 · Repository &amp; Deploy</div>
         <h2>이 프로젝트는 GitHub Pages를 이용해 배포했습니다.</h2>
-        <p class="section-desc">index.html에 금융권 개발자 준비 로드맵 웹페이지가 구현되어 있습니다.</p>
+        <p class="section-desc">index.html에 금융권 개발자 준비 로드맵 웹페이지, check.html에 청년정책 진단 포트폴리오 프로젝트가 구현되어 있습니다.</p>
         <div class="repo-tree">my-app/
 │
 ├── index.html
+├── check.html
+├── data/
+│   └── 청년정책.md
 └── README.md</div>
         <div class="contact-links">
           <a class="btn primary" href="https://wonellyho.github.io/my-app/" target="_blank" rel="noopener">Live Page</a>
